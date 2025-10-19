@@ -1,0 +1,69 @@
+{
+  "secoes": [
+    {
+      "titulo": "Como ativar legendas no YouTube/Netflix",
+      "subsecoes": [
+        {
+          "subtitulo": "YouTube",
+          "texto": "Para ativar legendas no YouTube, clique no ícone de configurações no vídeo, selecione 'Legendas' e escolha o idioma disponível."
+        },
+        {
+          "subtitulo": "Netflix",
+          "texto": "No Netflix, durante a reprodução, clique no ícone de diálogo e selecione 'Legendas' para ativar e escolher o idioma."
+        }
+      ],
+      "imagem": "https://via.placeholder.com/400x200?text=Legendas",
+      "alt": "Ícones de legendas em vídeo"
+    },
+    {
+      "titulo": "Como usar leitores de tela no celular/computador",
+      "subsecoes": [
+        {
+          "subtitulo": "Leitores de tela no celular",
+          "texto": "Ative o TalkBack no Android ou VoiceOver no iOS nas configurações de acessibilidade para usar leitores de tela."
+        },
+        {
+          "subtitulo": "Leitores de tela no computador",
+          "texto": "No Windows, use o Narrador; no Mac, ative o VoiceOver nas preferências do sistema."
+        }
+      ],
+      "imagem": "https://via.placeholder.com/400x200?text=Leitores+de+Tela",
+      "alt": "Pessoa usando leitor de tela"
+    },
+    {
+      "titulo": "Atalhos de acessibilidade no Windows e Android",
+      "subsecoes": [
+        {
+          "subtitulo": "Windows",
+          "texto": "Use atalhos como Win + U para abrir as configurações de acessibilidade rapidamente."
+        },
+        {
+          "subtitulo": "Android",
+          "texto": "Ative atalhos de acessibilidade nas configurações para facilitar o uso de recursos como lupa e TalkBack."
+        }
+      ],
+      "imagem": "https://via.placeholder.com/400x200?text=Atalhos",
+      "alt": "Teclado com atalhos destacados"
+    },
+    {
+      "titulo": "Inclusão e Sociedade - ODS e Inclusão Digital",
+      "subsecoes": [
+        {
+          "subtitulo": "O que são os ODS?",
+          "texto": "Os Objetivos de Desenvolvimento Sustentável (ODS) são metas globais para melhorar a vida das pessoas e proteger o planeta até 2030."
+        },
+        {
+          "subtitulo": "Por que a inclusão digital é importante?",
+          "texto": "A inclusão digital garante que todos tenham acesso às tecnologias, promovendo igualdade e oportunidades."
+        },
+        {
+          "subtitulo": "Dados rápidos",
+          "texto": "15% da população mundial vive com alguma deficiência, e muitos enfrentam barreiras digitais.",
+          "icone": "📊"
+        }
+      ],
+      "imagem": "https://via.placeholder.com/400x200?text=ODS+Inclusao",
+      "alt": "Gráfico representando inclusão digital"
+    }
+  ]
+}

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abrigo Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Roboto', Arial, sans-serif;
+        line-height: 1.6;
+        background: #FFFFFF;
+        color: #003300;
+        padding: 0;
+        transition: all 0.3s ease;
+        font-size: 18px;
+      }
+
+      /* Responsive and Adaptive Design Media Queries */
+
+      /* Tablets */
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 3.5rem;
+          padding: 0 10px;
+        }
+        .header p {
+          font-size: 1rem;
+          padding: 5px 10px;
+        }
+        nav {
+          padding: 10px 10px;
+        }
+        nav a {
+          margin: 0 10px;
+          font-size: 1rem;
+          display: inline-block;
+          padding: 8px 12px;
+        }
+        article {
+          max-width: 90%;
+          padding: 15px;
+        }
+        .section {
+          padding: 20px;
+          margin: 15px 0;
+        }
+        .section h2 {
+          font-size: 1.5rem;
+        }
+        .highlighted {
+          padding: 12px;
+          margin: 12px 0;
+        }
+        .secao-imagem {
+          max-width: 100%;
+          height: auto;
+          margin: 15px auto;
+        }
+        button {
+          padding: 8px 12px;
+          font-size: 1rem;
+          margin: 4px;
+        }
+        .acessibilidade {
+          padding: 8px;
+          gap: 4px;
+        }
+        .acessibilidade button {
+          font-size: 13px;
+          padding: 6px;
+        }
+
+        footer {
+          font-size: 13px;
+          padding: 15px;
+        }
+      }
+
+      /* Mobile Phones */
+      @media (max-width: 480px) {
+        .header h1 {
+          font-size: 2.5rem;
+          padding: 0 8px;
+        }
+        .header p {
+          font-size: 0.9rem;
+          padding: 4px 8px;
+        }
+        nav {
+          padding: 8px 8px;
+        }
+        nav a {
+          margin: 5px 0;
+          font-size: 0.9rem;
+          display: block;
+          padding: 10px 0;
+        }
+        article {
+          max-width: 95%;
+          padding: 10px;
+        }
+        .section {
+          padding: 15px;
+          margin: 10px 0;
+        }
+        .section h2 {
+          font-size: 1.3rem;
+        }
+        .highlighted {
+          padding: 10px;
+          margin: 10px 0;
+        }
+        .secao-imagem {
+          max-width: 100%;
+          height: auto;
+          margin: 10px auto;
+        }
+        button {
+          padding: 10px 15px;
+          font-size: 1rem;
+          margin: 6px 0;
+          width: 100%;
+        }
+        .acessibilidade {
+          position: fixed;
+          top: auto;
+          bottom: 10px;
+          right: 10px;
+          flex-direction: row;
+          width: 95%;
+          padding: 5px;
+          gap: 5px;
+          border-radius: 8px;
+          box-shadow: 0 2px 8px rgba(0, 6, 10, 0.4);
+        }
+        .acessibilidade button {
+          font-size: 12px;
+          padding: 6px 8px;
+          flex: 1;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        footer {
+          font-size: 12px;
+          padding: 10px;
+        }
+        .btn-voltar-topo {
+          width: 40px;
+          height: 40px;
+          font-size: 18px;
+          bottom: 70px;
+          right: 15px;
+        }
+      }
+
+      /* Logo */
+      .logo {
+        display: block;
+        margin: 0 auto 10px;
+        max-width: 150px;
+        height: auto;
+      }
+
+      /* Cabeçalho claro */
+      .header {
+        background-color: #F0F0F0;
+        color: #003300;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 5rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #003300;
+        /* animation: sparkle 2s infinite; */
+      }
+
+      /* @keyframes sparkle {
+        0% { text-shadow: 0 0 5px #003300, 0 0 10px #003300, 0 0 15px #003300; }
+        50% { text-shadow: 0 0 10px #003300, 0 0 20px #003300, 0 0 30px #003300; }
+        100% { text-shadow: 0 0 5px #003300, 0 0 10px #003300, 0 0 15px #003300; }
+      } */
+
+      .header p {
+        margin: 10px 0 0;
+        font-size: 1.2rem;
+        background-color: #E0E0E0;
+        color: #003300;
+        display: inline-block;
+        padding: 5px 15px;
+        border-radius: 5px; /* cantos arredondados do quadrado */
+        font-weight: bold;
+      }
+
+      nav {
+        background: #F0F0F0;
+        padding: 10px 20px;
+        text-align: center;
+      }
+      nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: #003300;
+        font-weight: 700;
+      }
+      nav a:focus, nav a:hover {
+        text-decoration: underline;
+        color: #003300;
+      }
+
+      article {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .section {
+        background: #F0F0F0;
+        padding: 25px;
+        margin: 20px 0;
+        border-radius: 10px;
+        border-left: 5px solid #003300;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .section h2 {
+        color: #003300;
+        border-bottom: 2px solid #003300;
+        padding-bottom: 10px;
+      }
+
+      .highlighted {
+        background: #E0E0E0;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        border: 1px solid #003300;
+      }
+
+      .secao-imagem {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        border-radius: 10px;
+        margin: 15px auto;
+        display: block;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      }
+
+      details {
+        margin: 10px 0;
+        border: 1px solid #FFFFFF;
+        border-radius: 5px;
+        padding: 10px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+        color: #003300;
+      }
+
+      /* Botão flutuante voltar ao topo */
+      .btn-voltar-topo {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #FFFFFF;
+        color: #121212;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        z-index: 1000;
+        display: none;
+        transition: opacity 0.3s ease;
+      }
+      .btn-voltar-topo:hover {
+        background: #CCCCCC;
+      }
+
+      button {
+        padding: 10px 15px;
+        border: none;
+        background: #FFFFFF;
+        color: #121212;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      button:focus {
+        outline: 3px solid #FFFFFF;
+      }
+      button:disabled {
+        background: #666666;
+        color: #CCCCCC;
+        cursor: not-allowed;
+      }
+
+      footer {
+        background-color: #121212;
+        color: #FFFFFF;
+        padding: 20px;
+        text-align: center;
+        font-size: 14px;
+        margin-top: 40px;
+      }
+      footer a {
+        color: #FFFFFF;
+        margin: 0 10px;
+        text-decoration: none;
+      }
+      footer a:hover, footer a:focus {
+        text-decoration: underline;
+        color: #FFFFFF;
+      }
+
+      /* Menu de acessibilidade */
+      .acessibilidade {
+        position: fixed;
+        top: auto;
+        bottom: 10px;
+        right: 10px;
+        background: #1e1e1e;
+        color: #FFFFFF;
+        border: 2px solid #FFFFFF;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 2px 6px rgba(255, 255, 255, 0.1);
+        z-index: 1000;
+        display: flex;
+        flex-direction: row;
+        gap: 5px;
+        width: 95%;
+      }
+      .acessibilidade button {
+        flex: 1;
+        text-align: center;
+        font-size: 14px;
+        background: #1e1e1e;
+        color: #FFFFFF;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+      .acessibilidade button:hover {
+        background: #2e2e2e;
+        color: #FFFFFF;
+      }
+
+
+
+      /* Modal para Chat IA */
+      #aiChatModal {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+      }
+      #aiChatModal > div {
+        background-color: #1e1e1e;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #FFFFFF;
+        width: 80%;
+        max-width: 500px;
+        border-radius: 10px;
+      }
+      #chatOutput {
+        height: 200px;
+        overflow-y: scroll;
+        border: 1px solid #FFFFFF;
+        padding: 10px;
+        margin-bottom: 10px;
+        background: #2e2e2e;
+        color: #FFFFFF;
+      }
+      #chatInput {
+        width: 70%;
+        padding: 5px;
+        border: 1px solid #FFFFFF;
+        border-radius: 4px;
+        background: #1e1e1e;
+        color: #FFFFFF;
+      }
+
+      /* Estilos para orientação */
+      .orientacao-section {
+        background: #E0E0E0;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        border: 1px solid #003300;
+      }
+      .orientacao-section h3 {
+        color: #003300;
+        margin-bottom: 10px;
+      }
+      .orientacao-section ul {
+        list-style-type: disc;
+        margin-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Banner preto -->
+    <div class="header">
+      <img src="assets/2.png" alt="Logo do Abrigo Digital, representando proteção e inclusão digital para todos" class="logo">
+      <h1>ABRIGO DIGITAL</h1>
+      <p>Proteção e Inclusão para Todos</p>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <a href="#conteudo">Conteúdo</a>
+      <a href="#tutorials-area">Tutoriais</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <article id="conteudo">
+      <!-- Introdução breve sobre o Abrigo Digital -->
+      <section class="section" id="intro">
+        <h2>O que é o Abrigo Digital?</h2>
+        <div class="highlighted">
+          <p><strong>♿ Milhões de pessoas com deficiência ainda enfrentam barreiras digitais que impedem acesso à educação, trabalho e serviços essenciais. O Abrigo Digital surge para mudar esse cenário, oferecendo soluções acessíveis e inclusivas.</strong></p>
+        </div>
+        <p>O <strong>Abrigo Digital</strong> é uma plataforma educativa dedicada à promoção da acessibilidade digital e inclusão de pessoas com deficiência. Nosso objetivo é fornecer ferramentas, tutoriais interativos e recursos que ajudem a eliminar barreiras tecnológicas, promovendo a igualdade de acesso à informação e serviços online para todos. Alinhado aos Objetivos de Desenvolvimento Sustentável (ODS) da ONU, especialmente o ODS 10 (Redução das Desigualdades), o Abrigo Digital empodera usuários com conteúdos práticos, comandos de voz em português e interfaces adaptáveis.</p>
+        <div class="highlighted">
+          <p><em>Explore o tutorial passo a passo e descubra como a inclusão digital pode transformar vidas.</em></p>
+        </div>
+      </section>
+
+      <!-- Seção de Orientação para Navegação na Internet -->
+      <section class="section orientacao-section" id="orientacao">
+        <h3>Orientações para Navegação na Internet</h3>
+        <p>Para usuários com problemas visuais ou cognitivos, aqui estão dicas essenciais para navegar com mais segurança e eficiência:</p>
+        <ul>
+          <li>Use leitores de tela como TalkBack (Android) ou VoiceOver (iOS) para narrar o conteúdo das páginas.</li>
+          <li>Ative o zoom nas configurações do navegador para aumentar o texto e imagens.</li>
+          <li>Utilize atalhos de teclado: Tab para navegar entre links, Enter para ativar, e Ctrl + + para zoom.</li>
+          <li>Procure por sites com certificação de acessibilidade (como WCAG) para evitar barreiras.</li>
+          <li>Em caso de dúvidas, use comandos de voz para pesquisar ou navegar.</li>
+        </ul>
+        <p>Essas orientações ajudam a reduzir a frustração e melhorar a independência online.</p>
+      </section>
+
+      <section class="section" id="why-accessibility">
+        <h2>Por que a acessibilidade importa?</h2>
+        <div class="highlighted">
+          <p><strong>👁️ A acessibilidade digital beneficia não apenas pessoas com deficiência, mas todos os usuários.</strong> Por exemplo, legendas ajudam tanto surdos quanto pessoas em ambientes barulhentos.</p>
+        </div>
+        <p>A acessibilidade garante que tecnologias sejam inclusivas, promovendo igualdade e conveniência para todos. Ela vai além da obrigação legal, tornando produtos digitais mais intuitivos e úteis.</p>
+        <ul>
+          <li><strong>♿ Benefícios universais:</strong> Navegação por voz facilita uso em situações de multitarefa; alto contraste ajuda usuários com visão reduzida e em telas brilhantes.</li>
+          <li><strong>🔊 Exemplos práticos:</strong> Leitores de tela permitem acesso independente; atalhos de teclado economizam tempo para todos.</li>
+        </ul>
+        <div class="highlighted">
+          <p><em>Imagine uma pessoa cega que precisa acessar um site de emprego. Se o site não for acessível, ela fica excluída de oportunidades básicas.</em></p>
+        </div>
+        <p>Essa exclusão limita não só o indivíduo, mas também a sociedade, perdendo talentos valiosos. A acessibilidade abre portas para inclusão plena.</p>
+      </section>
+
+      <section class="section step" id="step1" style="display: block;">
+        <h2>Passo 1: Importância da Inclusão Digital</h2>
+        <div class="highlighted">
+          <p><strong>Destaque:</strong> A inclusão digital é essencial para garantir que todas as pessoas, independentemente de suas habilidades ou limitações, tenham acesso igualitário às tecnologias e informações.</p>
+        </div>
+        <p>Ela promove a igualdade, reduz desigualdades sociais e econômicas, e permite que indivíduos com deficiência participem plenamente da sociedade.</p>
+        <ul>
+          <li><strong>Fato chave:</strong> De acordo com dados da ONU, cerca de <em>15% da população mundial</em> vive com alguma deficiência.</li>
+          <li>Muitos enfrentam barreiras digitais que os impedem de acessar educação, trabalho e serviços essenciais.</li>
+          <li>A inclusão digital ajuda a superar essas barreiras, oferecendo ferramentas e recursos acessíveis.</li>
+        </ul>
+        <p>Relacionado ao <strong>ODS 10 (Redução das Desigualdades)</strong>, a inclusão digital contribui para metas globais de desenvolvimento sustentável, promovendo oportunidades iguais e combatendo a discriminação. Iniciativas como adaptações em sites, cursos gratuitos e tecnologias assistivas são fundamentais para alcançar essa inclusão.</p>
+        <img src="https://via.placeholder.com/400x200?text=Inclusao+Digital" alt="Representação da inclusão digital" class="secao-imagem">
+      </section>
+      <section class="section step" id="step2" style="display: none;">
+        <h2>Passo 2: Usar leitores de tela no celular/computador</h2>
+        <div class="highlighted">
+          <p><strong>Destaque:</strong> Leitores de tela convertem texto em áudio para auxiliar pessoas com deficiência visual.</p>
+        </div>
+        <ul>
+          <li><strong>Android:</strong> Ative o <em>TalkBack</em> em Configurações > Acessibilidade.</li>
+          <li><strong>iOS:</strong> Ative o <em>VoiceOver</em> nas configurações de acessibilidade.</li>
+          <li><strong>Windows:</strong> Use o Narrador (atalho Win + Ctrl + Enter).</li>
+          <li><strong>Mac:</strong> Ative o VoiceOver nas preferências do sistema (Cmd + F5).</li>
+        </ul>
+        <p>Essas ferramentas narram elementos da tela, facilitando a navegação independente.</p>
+        <img src="https://via.placeholder.com/400x200?text=Leitores+de+Tela" alt="Pessoa usando leitor de tela" class="secao-imagem">
+      </section>
+      <section class="section step" id="step3" style="display: none;">
+        <h2>Passo 3: Atalhos de acessibilidade no Windows e Android</h2>
+        <div class="highlighted">
+          <p><strong>Destaque:</strong> Atalhos rápidos aceleram o acesso a ferramentas de acessibilidade.</p>
+        </div>
+        <ul>
+          <li><strong>Windows:</strong> <em>Win + U</em> abre configurações de acessibilidade; <em>Win + Ctrl + D</em> ativa/desativa filtro de cores para daltonismo.</li>
+          <li><strong>Android:</strong> Ative atalhos em Configurações > Acessibilidade > Atalhos; use volume para ativar TalkBack ou lupa.</li>
+          <li><strong>Dica:</strong> Personalize atalhos para suas necessidades específicas.</li>
+        </ul>
+        <p>Esses atalhos economizam tempo e promovem independência no uso diário de dispositivos.</p>
+        <img src="https://via.placeholder.com/400x200?text=Atalhos" alt="Teclado com atalhos destacados" class="secao-imagem">
+      </section>
+      <section class="section step" id="step4" style="display: none;">
+        <h2>Passo 4: Inclusão e Sociedade - ODS e Inclusão Digital</h2>
+        <div class="highlighted">
+          <p><strong>Destaque:</strong> Os <em>Objetivos de Desenvolvimento Sustentável (ODS)</em> da ONU guiam ações globais até 2030.</p>
+        </div>
+        <ul>
+          <li><strong>ODS 10:</strong> Redução das Desigualdades – foca em empoderar grupos vulneráveis, incluindo pessoas com deficiência.</li>
+          <li><strong>Impacto da inclusão digital:</strong> Garante acesso igualitário a tecnologias, promovendo oportunidades para todos.</li>
+          <li><strong>Estatística chave:</strong> <em>15% da população mundial</em> vive com deficiência e enfrenta barreiras digitais.</li>
+        </ul>
+        <p>A inclusão digital permite participação em educação online, trabalho remoto e serviços públicos, reduzindo desigualdades. Iniciativas como cursos gratuitos e adaptações em sites governamentais são essenciais para comunidades carentes.</p>
+        <img src="https://via.placeholder.com/400x200?text=ODS+Inclusao" alt="Gráfico representando inclusão digital" class="secao-imagem">
+      </section>
+
+      <div style="margin-top: 20px; text-align: center;">
+        <button id="prevBtn" onclick="changeStep(-1)" disabled>Anterior</button>
+        <button id="nextBtn" onclick="changeStep(1)">Próximo</button>
+      </div>
+
+      <section class="section" id="tutorials-area">
+        <h2>Área de Tutoriais</h2>
+        <div class="highlighted">
+          <p><strong>📚 Explore recursos para dominar a acessibilidade digital.</strong> Aqui você encontra guias práticos e links para aprofundar seus conhecimentos.</p>
+        </div>
+        <p>Além dos passos interativos acima, confira estes tutoriais externos e internos para expandir suas habilidades:</p>
+        <ul>
+          <li><strong>🎥 Tutoriais em Vídeo:</strong> <a href="https://www.youtube.com/results?search_query=acessibilidade+digital" target="_blank">Vídeos no YouTube sobre acessibilidade</a> – Assista demonstrações práticas.</li>
+          <li><strong>📖 Guias WCAG:</strong> <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank">Diretrizes de Acessibilidade Web</a> – Padrões globais para sites acessíveis.</li>
+          <li><strong>🛠️ Ferramentas Práticas:</strong> Teste acessibilidade com <a href="https://wave.webaim.org/" target="_blank">WAVE</a> ou <a href="https://developer.chrome.com/docs/devtools/accessibility/" target="_blank">DevTools do Chrome</a>.</li>
+          <li><strong>🇧🇷 Recursos em Português:</strong> <a href="https://www.gov.br/mdh/pt-br/acessibilidade-e-inclusao" target="_blank">Ministério dos Direitos Humanos</a> – Leis e orientações brasileiras.</li>
+        </ul>
+        <div class="highlighted">
+          <p><em>Pratique com os passos acima e combine com estes recursos para se tornar um especialista em inclusão digital!</em></p>
+        </div>
+      </section>
+
+      <!-- Seções adicionais com mais informações organizadas -->
+      <section class="section" id="recursos">
+        <h2>Recursos Principais do Abrigo Digital</h2>
+        <ul>
+          <li><strong>Tutoriais Interativos:</strong> Passos detalhados para ativar acessibilidade em dispositivos.</li>
+          <li><strong>Comandos de Voz:</strong> Navegação por voz em português para deficiência visual.</li>
+          <li><strong>Ferramentas Integradas:</strong> Zoom, narração de texto e atalhos de teclado.</li>
+          <li><strong>Alinhamento ODS:</strong> Conteúdos ligados aos objetivos sustentáveis da ONU.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Benefícios da Inclusão Digital</h2>
+        <div class="highlighted">
+          <p><strong>Para Indivíduos:</strong> Maior independência, acesso a educação e emprego.</p>
+          <p><strong>Para Sociedade:</strong> Redução de desigualdades, promoção de diversidade e inovação inclusiva.</p>
+          <p><em>Destaque:</em> Estudos mostram que a inclusão digital pode aumentar a participação econômica de pessoas com deficiência em até 30%.</p>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Perguntas Frequentes</h2>
+        <details>
+          <summary>O que é acessibilidade digital?</summary>
+          <p>É o design de produtos digitais que permite uso por todos, independentemente de habilidades.</p>
+        </details>
+        <details>
+          <summary>Como o Abrigo Digital ajuda?</summary>
+          <p>Oferecemos tutoriais, ferramentas e IA para facilitar a inclusão.</p>
+        </details>
+        <details>
+          <summary>É gratuito?</summary>
+          <p>Sim, como projeto acadêmico, todo conteúdo é acessível sem custo.</p>
+        </details>
+      </section>
+
+      <section class="section" id="avaliacao">
+        <h2>Avaliação do Site</h2>
+        <div class="highlighted">
+          <p><strong>📝 Sua opinião é importante para nós!</strong> Para avaliar nosso site e nos ajudar a melhorar a experiência de acessibilidade digital, clique no link abaixo e responda ao questionário.</p>
+        </div>
+        <p>Participe da nossa pesquisa rápida e contribua para tornar o Abrigo Digital ainda mais inclusivo e útil para todos. <a href="https://forms.gle/zKz9sm2PmhFLK6bJA" target="_blank">Clique aqui para acessar o questionário</a>.</p>
+      </section>
+
+      <section class="section" id="dashboard">
+        <h2>Dashboard Interativo de Dados da Pesquisa</h2>
+        <div class="highlighted">
+          <p><strong>📊 Análise de dados simulados da pesquisa sobre acessibilidade digital.</strong> Explore os resultados em uma tabela interativa.</p>
+        </div>
+        <div id="data-table-container">
+          <table id="data-table" border="1" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+              <tr>
+                <th>Pergunta</th>
+                <th>Opções (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dados serão carregados aqui via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="sobre">
+        <h2>Sobre</h2>
+        <p>Projeto acadêmico desenvolvido por Mikaella Teixeira da Silva, Matheus de souza e Matheus Britto — Curso de Ciência da Computação, UNIG, 2025.</p>
+      </section>
+
+    </article>
+
+    <footer>
+      <p>© 2024 Abrigo Digital. Todos os direitos reservados.</p>
+      <nav aria-label="Links do rodapé">
+        <a href="https://www.un.org/sustainabledevelopment/inequality-reduction/" target="_blank">ODS 10 - ONU</a> |
+        <a href="https://www.w3.org/WAI/" target="_blank">WCAG</a> |
+        <a href="https://www.gov.br/mdh/pt-br/acessibilidade-e-inclusao" target="_blank">Lei Brasileira de Acessibilidade</a> |
+        <a href="https://forms.gle/zKz9sm2PmhFLK6bJA" target="_blank">Dê seu Feedback</a>
+      </nav>
+    </footer>
+
+    <!-- Menu de acessibilidade -->
+    <div class="acessibilidade" aria-label="Menu de acessibilidade">
+      <button onclick="lerTexto()">🔊 Narrar Página</button>
+      <button onclick="aumentarFonte()">🔍 Aumentar Zoom</button>
+      <button onclick="diminuirFonte()">🔎 Diminuir Zoom</button>
+      <button onclick="descreverImagem()">🖼️ Descrever Imagem</button>
+    </div>
+
+
+
+
+
+    <!-- Botão flutuante voltar ao topo -->
+    <button class="btn-voltar-topo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Voltar ao topo">↑</button>
+
+  <script>
+    // Controle de passos do tutorial
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    function changeStep(direction) {
+      const prevStep = currentStep;
+      currentStep += direction;
+      if (currentStep < 1) currentStep = 1;
+      if (currentStep > totalSteps) currentStep = totalSteps;
+
+      document.getElementById(`step${prevStep}`).style.display = 'none';
+      document.getElementById(`step${currentStep}`).style.display = 'block';
+
+      document.getElementById('prevBtn').disabled = currentStep === 1;
+      document.getElementById('nextBtn').disabled = currentStep === totalSteps;
+    }
+
+    // Leitura de texto em voz alta
+    function lerTexto() {
+      if ('speechSynthesis' in window) {
+        const texto = document.body.innerText;
+        const utterance = new SpeechSynthesisUtterance(texto);
+        utterance.lang = "pt-BR"; // Tente português brasileiro, fallback para padrão se não suportado
+        utterance.rate = 0.8; // Velocidade um pouco mais lenta para melhor compreensão
+        utterance.pitch = 1;
+        // Verificar se é dispositivo móvel e alertar sobre possíveis limitações
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        if (isMobile) {
+          alert('No celular, a narração pode não funcionar devido a restrições do navegador. Tente em um computador ou use um navegador compatível como Chrome.');
+        }
+        speechSynthesis.speak(utterance);
+      } else {
+        alert('Narrar página não é suportado neste navegador. Use um navegador compatível como Chrome ou Edge.');
+      }
+    }
+
+    // Controle de fonte
+    let tamanhoFonte = 16;
+    function aumentarFonte() {
+      tamanhoFonte += 2;
+      document.body.style.fontSize = tamanhoFonte + "px";
+    }
+    function diminuirFonte() {
+      if (tamanhoFonte > 12) {
+        tamanhoFonte -= 2;
+        document.body.style.fontSize = tamanhoFonte + "px";
+      }
+    }
+
+
+
+    // Mostrar/ocultar botão voltar ao topo
+    window.addEventListener('scroll', function() {
+      const btn = document.querySelector('.btn-voltar-topo');
+      if (window.scrollY > 200) {
+        btn.style.display = 'block';
+      } else {
+        btn.style.display = 'none';
+      }
+    });
+
+    // Swipe gestures for mobile tutorial navigation
+    let startX = 0;
+    let startY = 0;
+    let endX = 0;
+    let endY = 0;
+
+    document.addEventListener('touchstart', function(e) {
+      startX = e.changedTouches[0].screenX;
+      startY = e.changedTouches[0].screenY;
+    }, false);
+
+    document.addEventListener('touchend', function(e) {
+      endX = e.changedTouches[0].screenX;
+      endY = e.changedTouches[0].screenY;
+      handleSwipe();
+    }, false);
+
+    function handleSwipe() {
+      const diffX = startX - endX;
+      const diffY = startY - endY;
+      if (Math.abs(diffX) > Math.abs(diffY)) { // Horizontal swipe
+        if (diffX > 50) { // Swipe left
+          changeStep(1);
+        } else if (diffX < -50) { // Swipe right
+          changeStep(-1);
+        }
+      }
+    }
+
+    // Descrição de imagens
+    function descreverImagem() {
+      const imagens = document.querySelectorAll('img');
+      let descricao = 'Descrições das imagens na página:\n\n';
+      imagens.forEach((img, index) => {
+        const alt = img.getAttribute('alt') || 'Sem descrição disponível';
+        descricao += `Imagem ${index + 1}: ${alt}\n`;
+      });
+      if (imagens.length === 0) {
+        descricao = 'Nenhuma imagem encontrada na página.';
+      }
+      alert(descricao);
+    }
+
+    // Carregar dados da pesquisa e exibir na tabela
+    async function loadSurveyData() {
+      try {
+        const response = await fetch('dados.json');
+        const data = await response.json();
+        const tbody = document.querySelector('#data-table tbody');
+        tbody.innerHTML = ''; // Limpar tabela antes de adicionar dados
+
+        data.survey.forEach(item => {
+          const row = document.createElement('tr');
+          const questionCell = document.createElement('td');
+          questionCell.textContent = item.question;
+
+          // Obter as chaves exceto 'question'
+          const keys = Object.keys(item).filter(key => key !== 'question');
+          const option1Key = keys[0];
+          const option2Key = keys[1];
+
+          const optionsCell = document.createElement('td');
+          optionsCell.textContent = option1Key + ': ' + item[option1Key] + '%, ' + option2Key + ': ' + item[option2Key] + '%';
+
+          row.appendChild(questionCell);
+          row.appendChild(optionsCell);
+          tbody.appendChild(row);
+        });
+      } catch (error) {
+        console.error('Erro ao carregar dados:', error);
+        const tbody = document.querySelector('#data-table tbody');
+        tbody.innerHTML = '<tr><td colspan="3">Erro ao carregar dados da pesquisa.</td></tr>';
+      }
+    }
+
+    // Carregar dados quando a página for carregada
+    window.addEventListener('load', loadSurveyData);
+
+  </script>
+</body>
+</html>

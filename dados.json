@@ -1,0 +1,29 @@
+{
+  "survey": [
+    {
+      "question": "entre as barreiras que você enfrenta,qual considera mais urgente de ser resolvida",
+      "comando de voz(narração da página)": 75,
+      "mais orientação": 25
+    },
+    {
+      "question": "Você utiliza ferramentas de acessibilidade?",
+      "sim": 60,
+      "nao": 40
+    },
+    {
+      "question": "Cite 2 ou mais aplicativos ou sites que você mais usa:",
+      "app bancario": 90,
+      "sistema do celular": 10
+    },
+    {
+      "question": "Quais dificuldades você encontra ao usar esses aplicativos/sites?",
+      "mais orientação": 45,
+      "falta comando de voz": 55
+    },
+    {
+      "question": "Quais dispositivos você mais utiliza no dia a dia?",
+      "celular android ": 80,
+      "computador/notebook": 20
+    }
+  ]
+}
